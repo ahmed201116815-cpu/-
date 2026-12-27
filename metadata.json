@@ -1,0 +1,8 @@
+{
+  "name": "Remix مختبر الإلكترونيات الصارم",
+  "description": "محاكي إلكترونيات تفاعلي ومختبر تعليمي للمبتدئين متجاوب مع الموبايل، يضم محرك فيزياء صارم، مكتبة تتجاوز 10,000 مكون، ووحدة تجميع باور سبلاي كاملة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

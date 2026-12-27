@@ -1,0 +1,295 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-copper: #C2521D;
+  --color-copper-hover: #A94315;
+  --color-copper-soft: #FDF0E9;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light and Dark engineering dot-grid canvas */
+.dot-grid-canvas {
+  background-color: #F2F3F5;
+  background-image: radial-gradient(circle, #C4C9D4 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .dot-grid-canvas {
+  background-color: #0D1015;
+  background-image: radial-gradient(circle, #2A313D 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Animated current pulse along wires */
+@keyframes currentFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-current-flow {
+  animation: currentFlow 0.7s linear infinite;
+}
+
+.animate-current-flow-fast {
+  animation: currentFlow 0.25s linear infinite;
+}
+
+/* Layered drifting smoke particles for burning/exploded parts */
+@keyframes smokeRiseLeft {
+  0% {
+    transform: translate(0, 0) scale(0.55);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-14px, -42px) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes smokeRiseRight {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(16px, -48px) scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes smokeRiseCenter {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate(2px, -54px) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-smoke-1 {
+  animation: smokeRiseLeft 1.7s ease-out infinite;
+}
+
+.animate-smoke-2 {
+  animation: smokeRiseRight 2.0s ease-out 0.35s infinite;
+}
+
+.animate-smoke-3 {
+  animation: smokeRiseCenter 1.85s ease-out 0.7s infinite;
+}
+
+.animate-smoke-4 {
+  animation: smokeRiseLeft 2.15s ease-out 1.1s infinite;
+}
+
+.animate-smoke-5 {
+  animation: smokeRiseRight 1.65s ease-out 1.4s infinite;
+}
+
+/* High-energy electrical spark burst & flicker */
+@keyframes sparkFlash {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.25) rotate(12deg);
+  }
+  38% {
+    opacity: 0.2;
+    transform: scale(0.75) rotate(-8deg);
+  }
+  55% {
+    opacity: 0.95;
+    transform: scale(1.1) rotate(18deg);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+}
+
+.animate-spark {
+  animation: sparkFlash 0.55s ease-in-out infinite;
+}
+
+.animate-spark-fast {
+  animation: sparkFlash 0.34s ease-in-out 0.12s infinite;
+}
+
+/* Progressive capacitor top bulge under reverse polarity / overvoltage */
+@keyframes bulgePulse {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.07, 1.15);
+  }
+}
+
+.animate-bulge {
+  animation: bulgePulse 0.65s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Electrolyte leak puddle spread beneath exploded capacitor */
+@keyframes leakSpread {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.animate-leak {
+  animation: leakSpread 2.2s ease-out forwards;
+  transform-origin: center;
+}
+
+/* Thermal radial breathing glow for hot regulators / transistors / resistors */
+@keyframes thermalPulse {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.12);
+  }
+}
+
+.animate-thermal {
+  animation: thermalPulse 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Ember flame flicker for actively burning LED / resistor */
+@keyframes emberFlicker {
+  0%, 100% {
+    transform: scaleY(0.92) scaleX(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-ember {
+  animation: emberFlicker 0.28s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Glowing molten wire pulse during short circuit */
+@keyframes wireHeatGlow {
+  0%, 100% {
+    stroke-opacity: 0.45;
+    stroke-width: 11;
+  }
+  50% {
+    stroke-opacity: 0.88;
+    stroke-width: 15;
+  }
+}
+
+.animate-wire-heat {
+  animation: wireHeatGlow 0.5s ease-in-out infinite;
+}
+
+/* Smooth mechanical rotor animations */
+@keyframes spinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-spin-cw {
+  animation: spinCW 0.65s linear infinite;
+}
+.animate-spin-ccw {
+  animation: spinCCW 0.65s linear infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-current-flow,
+  .animate-current-flow-fast,
+  .animate-smoke-1,
+  .animate-smoke-2,
+  .animate-smoke-3,
+  .animate-smoke-4,
+  .animate-smoke-5,
+  .animate-spark,
+  .animate-spark-fast,
+  .animate-bulge,
+  .animate-leak,
+  .animate-thermal,
+  .animate-ember,
+  .animate-wire-heat,
+  .animate-spin-cw,
+  .animate-spin-ccw {
+    animation: none !important;
+  }
+}
